@@ -32,6 +32,7 @@ if TYPE_CHECKING:
     from pathlib import Path
 
     from topmark.config.model import FrozenConfig
+    from topmark.config.model import MutableConfig
     from topmark.config.validation import FrozenValidationLogs
     from topmark.diagnostic.model import FrozenDiagnosticLog
     from topmark.diagnostic.model import MutableDiagnosticLog
@@ -235,14 +236,14 @@ def test_frozen_seed_errors_rejected_without_mutating_seed(
     """Immutable seeds retain every validation stage while errors remain fatal."""
     path: Path = _input_file(tmp_path, command)
     before: bytes = path.read_bytes()
-    draft: runtime.MutableConfig = mutable_config_from_defaults()
+    draft: MutableConfig = mutable_config_from_defaults()
     logs: dict[str, MutableDiagnosticLog] = {
         "toml_source": draft.validation_logs.toml_source,
         "merged_config": draft.validation_logs.merged_config,
         "runtime_applicability": draft.validation_logs.runtime_applicability,
     }
     logs[stage].add_error("preserved seed error")
-    seed: runtime.FrozenConfig = draft.freeze()
+    seed: FrozenConfig = draft.freeze()
     original_logs: FrozenValidationLogs = seed.validation_logs
     with pytest.raises(ConfigValidationError, match="strict = False") as exc_info:
         _invoke(command, path, seed)
@@ -313,9 +314,9 @@ def test_frozen_seed_warnings_are_advisory_without_source_strictness(
 ) -> None:
     """FrozenConfig has no source-local strictness preference and retains warning diagnostics."""
     path: Path = _input_file(tmp_path, "check")
-    draft: runtime.MutableConfig = mutable_config_from_defaults()
+    draft: MutableConfig = mutable_config_from_defaults()
     draft.validation_logs.merged_config.add_warning("retained advisory")
-    seed: runtime.FrozenConfig = draft.freeze()
+    seed: FrozenConfig = draft.freeze()
     result: api.RunResult = api.check(
         [path],
         apply=True,

@@ -13,9 +13,9 @@
 from __future__ import annotations
 
 import json
+import platform
 from typing import TYPE_CHECKING
 
-from topmark.core.machine import payloads
 from topmark.core.machine.payloads import build_meta_payload
 from topmark.core.machine.payloads import with_detail_level
 from topmark.core.machine.schemas import DetailLevel
@@ -25,6 +25,9 @@ from topmark.core.machine.schemas import normalize_payload
 
 if TYPE_CHECKING:
     from pytest import MonkeyPatch
+
+    from topmark.core.machine.schemas import DetailedMetaPayload
+    from topmark.core.machine.schemas import MetaPayload
 
 
 def test_machine_meta_keys_use_literal_json_field_names() -> None:
@@ -53,17 +56,17 @@ def test_build_meta_payload_includes_normalized_runtime_provenance(
     """Base metadata should include normalized Python release and architecture."""
     build_meta_payload.cache_clear()
     monkeypatch.setattr(
-        payloads.platform,
+        platform,
         "python_version",
         lambda: "3.15.0",
     )
     monkeypatch.setattr(
-        payloads.platform,
+        platform,
         "machine",
         lambda: "test-machine",
     )
 
-    meta: payloads.MetaPayload = build_meta_payload()
+    meta: MetaPayload = build_meta_payload()
     assert meta == {
         "tool": "topmark",
         "version": meta["version"],
@@ -81,19 +84,19 @@ def test_meta_payload_is_process_stable_and_detail_projection_preserves_it(
     python_versions: list[str] = ["3.15.0", "3.15.1"]
     machines: list[str] = ["first-machine", "second-machine"]
     monkeypatch.setattr(
-        payloads.platform,
+        platform,
         "python_version",
         lambda: python_versions.pop(0),
     )
     monkeypatch.setattr(
-        payloads.platform,
+        platform,
         "machine",
         lambda: machines.pop(0),
     )
 
-    base: payloads.MetaPayload = build_meta_payload()
+    base: MetaPayload = build_meta_payload()
     assert build_meta_payload() is base
-    detailed: payloads.DetailedMetaPayload = with_detail_level(
+    detailed: DetailedMetaPayload = with_detail_level(
         base,
         show_details=True,
     )
