@@ -88,6 +88,8 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+  # Static type checker:
+  "basedpyright>=1.40.2,<2.0.0",
   # Build wheel/sdist artifacts:
   "build>=1.5.0,<2.0.0",
   # Formatting and linting for Makefiles:
@@ -108,12 +110,10 @@ dev = [
   "pydocstringformatter>=0.7.3,<1.1.0",
   # Pre-commit hook manager:
   "pre-commit>=4.4.0,<5.0.0",
-  # Static type checker:
-  "basedpyright>=1.40.2,<2.0.0",
-  # Python linter and formatter:
-  "ruff>=0.16.0,<0.18.0",
   # YAML 1.2 parsing for repository CI checks:
   "ruamel.yaml>=0.19.1,<0.20.0",
+  # Python linter and formatter:
+  "ruff>=0.16.0,<0.18.0",
   # TOML formatter:
   "taplo>=0.9.3,<0.10.0",
   # Upload distributions to PyPI:
@@ -122,9 +122,6 @@ dev = [
   "uv>=0.13.4,<0.14.0",
 ]
 docs = [
-  # Production static-site generator. Its native modules provide search,
-  # callouts, API navigation, and docstring rendering.
-  "zensical>=0.0.71,<0.2.0",
   # Python handler used by Zensical's native mkdocstrings module.
   "mkdocstrings-python>=2.0.9,<3.0.0",
   # Docstring formatter:
@@ -137,6 +134,9 @@ docs = [
   "ruff>=0.16.0,<0.18.0",
   # Add typing extensions and deprecation annotations:
   "typing-extensions>=4.15.0,<5.0.0",
+  # Production static-site generator. Its native modules provide search,
+  # callouts, API navigation, and docstring rendering.
+  "zensical>=0.0.71,<0.2.0",
 ]
 test = [
   # Coverage testing framework:
