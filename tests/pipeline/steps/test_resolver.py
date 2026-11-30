@@ -1320,7 +1320,7 @@ def test_filtered_assignment_retains_type_and_has_distinct_skipped_status(
     """Filtered selections retain identity and produce a skipped rather than unsupported result."""
     from topmark.config.assignments import AssignmentRule
     from topmark.config.model import MutableConfig
-    from topmark.pipeline.outcomes import Outcome
+    from topmark.core.outcomes import Outcome
     from topmark.pipeline.outcomes import map_bucket
     from topmark.pipeline.result import ProcessingResult
 
