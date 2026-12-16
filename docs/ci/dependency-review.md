@@ -70,13 +70,13 @@ ______________________________________________________________________
 
 The workflow enforces the following policy for newly introduced or updated dependencies:
 
-| Check                    | Policy                                                                                 |
-| ------------------------ | -------------------------------------------------------------------------------------- |
-| Vulnerability scope      | Failures are limited to dependencies GitHub reports as runtime                         |
-| Vulnerability severity   | Fail on `high` or `critical` known vulnerabilities                                     |
-| License evaluation       | Require changed dependencies to use a license in the explicit SPDX allowlist           |
-| Unknown license metadata | Report it for maintainer review; GitHub does not fail on unknown metadata by itself    |
-| Metadata exceptions      | Permit only explicitly reviewed package versions whose published metadata was verified |
+| Check                    | Policy                                                                              |
+| ------------------------ | ----------------------------------------------------------------------------------- |
+| Vulnerability scope      | Failures are limited to dependencies GitHub reports as runtime                      |
+| Vulnerability severity   | Fail on `high` or `critical` known vulnerabilities                                  |
+| License evaluation       | Require changed dependencies to use a license in the explicit SPDX allowlist        |
+| Unknown license metadata | Report it for maintainer review; GitHub does not fail on unknown metadata by itself |
+| Package exceptions       | Permit only explicitly reviewed package versions with a documented rationale        |
 
 The action's `fail-on-scopes` input applies to vulnerability failures, not license evaluation.
 GitHub currently reports dependencies resolved from `uv.lock` as runtime without preserving
@@ -97,19 +97,31 @@ MIT-0
 MPL-2.0
 PSF-2.0
 Python-2.0
+Python-2.0.1
 ```
 
 The list covers the permissive and weak-copyleft licenses currently accepted for TopMark's runtime
 dependency graph. An allowlist is used so a new license requires an intentional policy decision.
 
-The workflow also contains the following narrow metadata exception:
+The workflow also contains these narrow, version-specific exceptions:
 
-| Package              | Version | Verified license | Rationale                                                                                        |
-| -------------------- | ------- | ---------------- | ------------------------------------------------------------------------------------------------ |
-| `charset-normalizer` | 3.4.9   | MIT              | GitHub reports an unrelated compound expression; the wheel declares MIT and ships an MIT license |
+| Package              | Version | Rationale                                                                                               |
+| -------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
+| `charset-normalizer` | 3.4.9   | GitHub reports an unrelated compound expression; the wheel declares MIT and ships an MIT license        |
+| `docutils`           | 0.23.1  | Reviewed development dependency with different contents in its wheel and source distribution; see below |
 
-The exception uses the complete versioned package URL `pkg:pypi/charset-normalizer@3.4.9`. A future
-release must be reviewed independently rather than inheriting the exception.
+These exceptions use complete versioned package URLs. A future release must be reviewed
+independently rather than inheriting an exception.
+
+Docutils is a development dependency through Twine and `readme-renderer`, not a TopMark runtime
+dependency. The published 0.23.1 wheel and source distribution match the hashes in `uv.lock`. Their
+`COPYING.rst` describes primarily public-domain files and BSD-licensed exceptions. The source
+distribution also contains GPL-3.0-or-later Emacs support files, including
+`tools/editors/emacs/rst.el` and `tools/editors/emacs/tests/ert-buffer.el`; those files are absent
+from the wheel. The wheel still includes a GPL license text and a GPL classifier. The exception
+accepts this specific development dependency, including the source distribution's separate GPL
+files; it is not a general approval of GPL-licensed runtime dependencies. Reassess it if the
+dependency's use, artifacts, or distribution model changes.
 
 License metadata can be missing, incomplete, or expressed as a compound SPDX expression.
 Consequently:
@@ -118,7 +130,7 @@ Consequently:
 - `NOASSERTION` or otherwise unknown metadata still requires manual review;
 - a package-specific `allow-dependencies-licenses` exception must not be added merely to silence a
   failure;
-- any exception should follow verification from the package's authoritative source and include a
+- any exception should follow verification of the relevant published artifacts and include a
   documented rationale in the pull request.
 
 ______________________________________________________________________
@@ -170,8 +182,8 @@ When maintaining the workflow:
 - keep external actions pinned to immutable commit SHAs;
 - let Dependabot propose action updates and use the pin audit to detect inconsistent repeated refs;
 - update the license allowlist only after an explicit project-policy review;
-- prefer a narrow, documented package exception over broadening the global policy when reliable
-  package metadata is unusually complex;
+- prefer a narrow, documented package exception over broadening the global policy when a specific
+  dependency's artifacts and use justify it;
 - review unexpected or unknown license results manually rather than treating absence of metadata as
   approval;
 - revisit the enforced scopes if TopMark begins distributing bundled development assets or vendored

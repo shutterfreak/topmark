@@ -80,6 +80,8 @@ ______________________________________________________________________
 
 ### Changed - Unreleased
 
+- Accept `Python-2.0.1` in dependency review and document a version-specific Docutils development
+  dependency exception, including the GPL-licensed files in its source distribution.
 - Exempt Dependabot pull request titles from the advisory maximum subject length check.
 - Run pre-commit validation for contribution-policy and template changes, check commit-message
   policy consistency, and exercise the commit-message hook in CI.

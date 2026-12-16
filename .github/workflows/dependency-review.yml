@@ -52,8 +52,9 @@ jobs:
             MIT-0,
             MPL-2.0,
             PSF-2.0,
-            Python-2.0
-          # The 3.4.9 wheel declares MIT and ships only an MIT license, but GitHub's
-          # dependency metadata reports an unrelated compound license expression.
+            Python-2.0,
+            Python-2.0.1
+          # See docs/ci/dependency-review.md for artifact-specific review and scope.
           allow-dependencies-licenses: >-
-            pkg:pypi/charset-normalizer@3.4.9
+            pkg:pypi/charset-normalizer@3.4.9,
+            pkg:pypi/docutils@0.23.1
