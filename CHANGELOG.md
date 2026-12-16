@@ -80,6 +80,7 @@ ______________________________________________________________________
 
 ### Changed - Unreleased
 
+- Exempt Dependabot pull request titles from the advisory maximum subject length check.
 - Run pre-commit validation for contribution-policy and template changes, check commit-message
   policy consistency, and exercise the commit-message hook in CI.
 - Add a separate advisory Commit Check workflow for pull request titles.

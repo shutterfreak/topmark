@@ -29,6 +29,9 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.base.sha }}
           persist-credentials: false
+      - name: Exempt generated titles from maximum length
+        if: github.event.pull_request.user.login == 'dependabot[bot]'
+        run: echo "CCHK_SUBJECT_MAX_LENGTH=0" >> "$GITHUB_ENV"
       - name: Compare PR title with Commit Check policy
         uses: commit-check/commit-check-action@e2c84788bce53cc2a2cc758ef23f023c8b4a3ba4 # v2.27.0
         env:

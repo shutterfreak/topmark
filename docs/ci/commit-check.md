@@ -47,7 +47,9 @@ ______________________________________________________________________
 
 The `Commit Check title (advisory)` job runs the pinned Commit Check Action against the PR title. It
 checks Conventional Commit structure, configured types, subject length, and the local
-imperative-wording heuristic. It disables commit-message, branch, author, and comment checks. The
+imperative-wording heuristic. For pull requests authored by `dependabot[bot]`, it disables only the
+maximum subject length check, because generated dependency titles can be long. Other authors retain
+the 72-character maximum. It disables commit-message, branch, author, and comment checks. The
 sign-off rule is disabled for this title-only check because titles do not contain commit trailers;
 the separate DCO app checks PR commits. The existing title workflow remains independent.
 
