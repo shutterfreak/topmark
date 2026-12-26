@@ -33,7 +33,7 @@ jobs:
         if: github.event.pull_request.user.login == 'dependabot[bot]'
         run: echo "CCHK_SUBJECT_MAX_LENGTH=0" >> "$GITHUB_ENV"
       - name: Compare PR title with Commit Check policy
-        uses: commit-check/commit-check-action@e2c84788bce53cc2a2cc758ef23f023c8b4a3ba4 # v2.27.0
+        uses: commit-check/commit-check-action@8146fbed48ff5bc6ee925cfd1983469913e69018 # v2.28.1
         env:
           # A PR title cannot contain a commit sign-off; the DCO app checks commits.
           CCHK_REQUIRE_SIGNED_OFF_BY: "false"
