@@ -43,6 +43,7 @@ ______________________________________________________________________
 
 ### Fixed - Unreleased
 
+- Refresh TopMark's installed version in uv environments when the Git commit or tags change.
 - Enforce staged API configuration validation after invocation overlays, including scoped runtime
   diagnostics that sibling settings could mask. Preserve mapping-source strictness through the
   existing split parser. Valid `pyproject.toml` documents without an owned `[tool.topmark]` table no
