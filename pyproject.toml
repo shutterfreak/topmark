@@ -119,7 +119,7 @@ dev = [
   # Upload distributions to PyPI:
   "twine>=6.2.0,<8.0.0",
   # Fast Python package/project manager used by Nox:
-  "uv>=0.13.4,<0.14.0",
+  "uv>=0.13.4,<0.15.0",
 ]
 docs = [
   # Python handler used by Zensical's native mkdocstrings module.
