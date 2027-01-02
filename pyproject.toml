@@ -433,5 +433,10 @@ version_file = "src/topmark/_version.py"
   strategy = "atomic"
 
 [tool.uv]
-default-groups          = []
+default-groups = []
 constraint-dependencies = []
+cache-keys = [
+  { file = "pyproject.toml" },
+  { dir = "src" },
+  { git = { commit = true, tags = true } },
+]
